@@ -1,15 +1,20 @@
 import { motion } from 'framer-motion'
 import { FaDownload, FaArrowRight } from 'react-icons/fa'
+import { useNavigate } from 'react-router-dom'
 import Button from '../ui/Button'
 import { personalInfo } from '../../data/content'
 
 const Hero = () => {
+  const navigate = useNavigate()
+
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
   };
+
+  const cvUrl = `${import.meta.env.BASE_URL}cv/resume.pdf`
 
   return (
     <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-50 via-white to-blue-50">
@@ -45,13 +50,13 @@ const Hero = () => {
               <FaArrowRight className="ml-2" />
             </Button>
             <Button 
-              href="/dashboards"
+              onClick={() => navigate('/dashboards')}
               variant="outline"
             >
               View Dashboards
             </Button>
             <Button 
-              href="/cv/resume.pdf" 
+              href={cvUrl}
               download 
               variant="secondary"
             >

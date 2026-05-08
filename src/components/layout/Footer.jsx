@@ -1,4 +1,5 @@
 import { FaGithub, FaLinkedin, FaEnvelope, FaHeart } from 'react-icons/fa'
+import { Link } from 'react-router-dom'
 import { personalInfo } from '../../data/content'
 
 const Footer = () => {
@@ -21,22 +22,22 @@ const Footer = () => {
             <h3 className="text-xl font-bold mb-4">Quick Links</h3>
             <ul className="space-y-2">
               <li>
-                <a href="#about" className="text-gray-400 hover:text-white transition-colors duration-300">
+                <a href={`${import.meta.env.BASE_URL}#about`} className="text-gray-400 hover:text-white transition-colors duration-300">
                   About
                 </a>
               </li>
               <li>
-                <a href="#skills" className="text-gray-400 hover:text-white transition-colors duration-300">
+                <a href={`${import.meta.env.BASE_URL}#skills`} className="text-gray-400 hover:text-white transition-colors duration-300">
                   Skills
                 </a>
               </li>
               <li>
-                <a href="/dashboards" className="text-gray-400 hover:text-white transition-colors duration-300">
+                <Link to="/dashboards" className="text-gray-400 hover:text-white transition-colors duration-300">
                   Dashboards
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#contact" className="text-gray-400 hover:text-white transition-colors duration-300">
+                <a href={`${import.meta.env.BASE_URL}#contact`} className="text-gray-400 hover:text-white transition-colors duration-300">
                   Contact
                 </a>
               </li>

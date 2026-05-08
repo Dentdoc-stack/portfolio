@@ -11,7 +11,7 @@ const Navbar = () => {
 
   const scrollToSection = (sectionId) => {
     if (location.pathname !== '/') {
-      window.location.href = `/#${sectionId}`;
+      window.location.href = `${import.meta.env.BASE_URL}#${sectionId}`;
     } else {
       const element = document.getElementById(sectionId);
       if (element) {
@@ -29,6 +29,8 @@ const Navbar = () => {
     { name: 'Dashboards', path: '/dashboards', scroll: false },
     { name: 'Contact', path: '#contact', scroll: true },
   ];
+
+  const cvUrl = `${import.meta.env.BASE_URL}cv/resume.pdf`;
 
   return (
     <nav className="bg-white shadow-md fixed w-full top-0 z-50">
@@ -61,7 +63,7 @@ const Navbar = () => {
               )
             ))}
             <Button 
-              href="/cv/resume.pdf" 
+              href={cvUrl}
               download 
               variant="primary"
               className="text-sm"
@@ -107,7 +109,7 @@ const Navbar = () => {
               )
             ))}
             <Button 
-              href="/cv/resume.pdf" 
+              href={cvUrl}
               download 
               variant="primary"
               className="w-full text-sm mt-4"

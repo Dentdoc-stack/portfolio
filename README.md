@@ -64,6 +64,29 @@ npm run build
 
 The build output will be in the `dist` directory.
 
+## 🌐 Deployment to GitHub Pages
+
+This repository is configured for project-site hosting at:
+
+- `https://dentdoc-stack.github.io/portfolio/`
+
+### One-time setup
+
+1. In GitHub, open **Settings > Pages** for your repository.
+2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
+3. Select branch **`gh-pages`** and folder **`/ (root)`**.
+
+### Deploy command
+
+```bash
+npm run deploy
+```
+
+What this does:
+
+- Runs `npm run build`
+- Publishes the `dist` folder to the `gh-pages` branch
+
 ## 🐳 Docker
 
 Build the Docker image:
